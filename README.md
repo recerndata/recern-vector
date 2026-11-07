@@ -40,9 +40,9 @@ actual 0.5.0-dev.1 provenance. They are historical measurements, not new 1.0.0
 performance results. Full-image open/checkpoint costs, cached-page RAM and file padding remain.
 Int8 reduces vector payload, without guaranteeing faster queries or lower peak RSS.
 
-**Workspace 1.0.0 cannot open format 3.** Keep files at format 2 for its existing
-reader. Older Vector releases reject 3; use the upgrade backup or export v1 to
-move data back. See [packages and compatibility](docs/release.md).
+**Workspace 1.0.1 reads formats 1/2/3**, including committed WAL changes, without
+rewriting the database. Upgrade the desktop app from Workspace 1.0.0, whose older
+reader only accepts formats 1/2. See [packages and compatibility](docs/release.md).
 
 ## Quick start (CLI)
 
@@ -188,8 +188,8 @@ single-node and owns its database. Its database/index/cached pages must fit in R
 open/checkpoint still process a full image.
 
 Next: Vector **1.0.0** stabilizes the API and migration/deprecation policy, upgrade,
-backup/restore and the client/server compatibility matrix. Workspace **1.0.0** is
-published separately and its format-3 reader upgrade remains future work. See the
+backup/restore and the client/server compatibility matrix. Workspace **1.0.1** adds
+read-only local format-3 inspection; a remote Workspace connection remains planned. See the
 [roadmap](docs/limitations.md#planned-api-portability-and-migration).
 
 ## License

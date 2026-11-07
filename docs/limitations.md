@@ -59,7 +59,7 @@ The released 0.4.0 server remains subject to the embedded engine's RAM and O(dat
 
 - **0.5.0:** incremental encoding/page-directory work and automatic checkpoints pass crash-injection and recovery checks. Publish reproducible commit-latency, peak-memory and f32/int8 recall measurements, and verify the distributed Node packages on their advertised targets. A storage-layout change requires an explicit format version and upgrade path.
 - **Vector 1.x:** preserve the supported API and migration contract with a documented deprecation policy. Test upgrades from released fixtures, backup/restore, both migration destinations and the supported client/server version matrix. Record operational limits and recovery procedures; resolve known data-loss and compatibility defects before release.
-- **Workspace handoff:** verify how the released Workspace 1.0.0 file reader handles files from the new Vector versions. It currently uses the 0.2.0 engine API, so shared format numbers alone do not prove compatibility. Test read-only opening, snapshot/WAL refresh and unsupported-format errors. Plan any required reader upgrade and the remote-server connection as explicit future Workspace work.
+- **Workspace handoff:** Workspace 1.0.1 uses Vector 1.0.0 for read-only local formats 1/2/3, with snapshot/WAL refresh and explicit unsupported-format errors. Its adapter and native UI tests live in the Workspace repository. Keep these checks tied to actual Workspace release builds; shared format numbers alone do not establish UI compatibility. A remote-server connection remains future Workspace work.
 
 ### Contract defined for 0.3.0
 

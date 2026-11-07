@@ -79,12 +79,14 @@ nesting/expansion and vectors that overflow float32 distances fail explicitly.
    inspect rather than blindly replaying mutations. Conversion is not a binary
    downgrade. Older 0.2/0.3/0.4 readers reject format 3 explicitly.
 
-**Workspace 1.0.0 cannot open format 3.** It uses the Vector 0.2.0 reader. Keep
-files at format 2 when inspecting them with that Workspace release. Its reader
-upgrade and UI/refresh integration are separate future work. Published-reader
-checks cover old-format reads, upgraded backups, explicit rejection and portable
-export-v1 transfer back to an older engine; they do not establish Workspace UI
-support for format 3.
+**Workspace 1.0.1 reads formats 1/2/3.** It embeds the published Vector 1.0.0
+reader and includes committed WAL changes in Overview, Index and Recall without
+converting, repairing or rewriting the database. File changes invalidate old
+Recall results and ask you to measure again. Upgrade the desktop app from
+Workspace 1.0.0, whose embedded Vector 0.2.0 reader only supports formats 1/2;
+no database conversion or downgrade is needed. This is local file inspection;
+a remote Vector HTTP connection remains planned. Workspace validation is recorded
+separately in its [compatibility guide](https://github.com/recerndata/recern/blob/main/docs/vector-file-compatibility.md).
 
 The single-node HTTP server owns its database. Stop it before replacing its
 snapshot/WAL or changing engine versions. HTTP/profile/export v1 remain stable;

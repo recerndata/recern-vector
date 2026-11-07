@@ -207,6 +207,7 @@ The [release guide](release.md) lists Rust/Python/Node packages, native artifact
 checksums and the installation/compatibility matrix. Registry Node packages select
 one verified native addon for the current supported platform.
 
-A Workspace reader upgrade/UI refresh check remains separate future work:
-Workspace 1.0.0 rejects format 3 through its 0.2.0 reader. Keep existing format-2
-files at format 2 when using that Workspace release.
+Workspace 1.0.1 adds read-only format-3 inspection and snapshot/WAL refresh,
+validated separately in the Workspace repository. Older Workspace 1.0.0 rejects
+format 3 through its 0.2.0 reader; upgrade the app to inspect new files without
+converting them. Remote Workspace HTTP connections remain planned.

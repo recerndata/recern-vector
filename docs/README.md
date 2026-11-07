@@ -6,8 +6,8 @@ Recern Vector 1.0.0 is an embedded vector database with a local snapshot and a W
 > stronger input validation and crash recovery. Snapshot formats 1/2/3 and
 > HTTP/profile/export v1 remain unchanged. See the [release guide](release.md).
 >
-> **Workspace 1.0.0 cannot open format 3.** Keep existing files at format 2 when
-> using its current reader; see [release compatibility](release.md).
+> **Workspace 1.0.1 reads formats 1/2/3**, including committed WAL changes.
+> Upgrade older Workspace 1.0.0 installations; see [release compatibility](release.md).
 
 ## When it fits
 

@@ -4,6 +4,8 @@ Published Recern Vector **0.2.0–0.4.0** writes format **2** and reads **1/2**.
 
 Old 0.2/0.3/0.4 readers, including Workspace 1.0.0's embedded 0.2.0 reader, reject format 3 as unsupported. To return to an older reader, retain the generated format-2 backup or export/import with portable migration v1. Export/import rebuilds the index; it is not a binary downgrade. Upgrades include pending in-memory changes, while the backup contains the last durable state. Stop other writers, inspect the returned backup path, and reopen after any upgrade error: an error after rename can mean the conversion already committed.
 
+Workspace 1.0.1 embeds Vector 1.0.0 and inspects formats 1/2/3 read-only, including committed WAL changes. Updating Workspace does not upgrade or rewrite the database.
+
 Frozen binary fixtures retain old layouts and cover format 3 separately; tests never regenerate them. The [portable migration format](migration.md), HTTP API v1 and WAL 1 are unchanged.
 
 A database consists of `name.rvec` (snapshot), `name.rvec.wal` (committed changes since checkpoint) and `name.rvec.lock` (OS advisory coordination, no data). Call `checkpoint()` before copying just the `.rvec` file; stop concurrent writers while taking that copy. Otherwise back up snapshot and WAL together while no writes run. Copying an active snapshot alone can lose committed changes that only exist in WAL.

@@ -84,14 +84,16 @@ The output includes `notes` and a record count of `5`. Keep the writer closed wh
 
 ## 4. Workspace compatibility
 
-This example creates a format-3 file with Vector 1.0.0. **Workspace 1.0.0 cannot
-open format 3**: its embedded reader remains Vector 0.2.0. Inspect the database
-through Python/CLI for now; a Workspace reader upgrade is separate future work.
+This example creates a format-3 file with Vector 1.0.0. Open it in
+[Recern Workspace 1.0.1](https://recern.net/download) to see **Overview**, **Index**
+and **Recall**, including committed WAL changes. Inspection is read-only and
+does not convert the file. Workspace 1.0.0 only reads formats 1/2, so update the
+desktop app if you have that version.
 
-For existing format-2 files, [Recern Workspace](https://recern.net/download) can
-show **Overview**, **Index** and **Recall**. Ordinary saves with Vector 1.0.0 keep
-those files at format 2. Explicit storage conversion requires an upgrade and a
-format-2 backup; see [compatibility](release.md).
+Existing format-1/2 files remain supported in Workspace 1.0.1. Ordinary saves
+with Vector 1.0.0 keep format-2 files at 2. Explicit storage conversion requires
+an upgrade and a format-2 backup; see [compatibility](release.md). The screenshot
+below uses a format-2 demo.
 
 ![Recern Workspace's Vector index view on its synthetic fintech demo.](/screens/vector-index.webp)
 

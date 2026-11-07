@@ -138,5 +138,7 @@ limits. The [release guide](release.md) lists the distributed packages and platf
    on every advertised target, then publish the final evidence matrix and
    release notes. Passing a development workflow alone is not a stable release.
 
-Workspace's format-3 reader and remote Recern connection remain a separate
-integration milestone. The Vector 1.0 matrix does not establish those UI flows.
+Workspace 1.0.1 adds read-only local format-3 inspection and snapshot/WAL refresh.
+Its native UI validation is recorded in the Workspace repository; the Vector 1.0
+matrix alone does not establish those UI flows. A remote Workspace connection
+to the Recern HTTP server remains a separate integration milestone.

@@ -65,7 +65,7 @@ A complete program: [`quickstart.rs`](../crates/recern-vector/examples/quickstar
 
 Install `@recern/vector@1.0.0` from npm. The loader selects Linux x64/ARM64 (glibc), macOS Intel/Apple silicon or Windows x64. Keep optional dependencies enabled. See [Node.js](nodejs.md) for download links, setup and an asynchronous search example.
 
-New files use format 3, which Workspace 1.0.0 cannot open. Existing format-2 files retain format 2 on ordinary saves. See [release compatibility](release.md).
+New files use format 3. Use Workspace 1.0.1 to inspect them; Workspace 1.0.0 only reads formats 1/2. Existing format-2 files retain format 2 on ordinary saves. See [release compatibility](release.md).
 
 ## Command line
 

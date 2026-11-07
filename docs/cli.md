@@ -13,7 +13,7 @@ Every command takes the database file first. Commands that change the database c
 recern-vector init FILE
 ```
 
-Creates an empty format-3 database. Fails if the file exists. Workspace 1.0.0 cannot open format 3; see [release compatibility](release.md).
+Creates an empty format-3 database. Fails if the file exists. Use Workspace 1.0.1 to inspect format 3; older Workspace 1.0.0 installations require an app update. See [release compatibility](release.md).
 
 ## upgrade-storage
 
