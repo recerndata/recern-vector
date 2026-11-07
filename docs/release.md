@@ -86,7 +86,9 @@ Recall results and ask you to measure again. Upgrade the desktop app from
 Workspace 1.0.0, whose embedded Vector 0.2.0 reader only supports formats 1/2;
 no database conversion or downgrade is needed. This is local file inspection;
 a remote Vector HTTP connection remains planned. Workspace validation is recorded
-separately in its [compatibility guide](https://github.com/recerndata/recern/blob/main/docs/vector-file-compatibility.md).
+separately from the engine release. See the public
+[Workspace connection guide](https://recern.net/docs/workspace/connections#recern-vector)
+for supported formats and read-only behavior.
 
 The single-node HTTP server owns its database. Stop it before replacing its
 snapshot/WAL or changing engine versions. HTTP/profile/export v1 remain stable;
